@@ -1,4 +1,5 @@
 const container = document.getElementById("container")
+const outercontainer = document.getElementById("outercontainer")
 const start = document.getElementById("start")
 const dino = document.getElementById("dino")
 const counter = document.getElementById("counter")
@@ -11,6 +12,11 @@ dino.addEventListener("animationend", (event) => {
 
 var collision = false
 var jump = true
+var highscore = 0;
+var count = 0
+const hs = document.createElement("div")
+hs.classList.add("highscore")
+outercontainer.appendChild(hs)
 
 function generateObstacle() {
     if(collision){
@@ -80,6 +86,8 @@ function checkCollision() {
                             restartGame()
                         })
             jump = false;
+            highscore = Math.max(highscore,count)+1
+            hs.innerText = "HI " + highscore
             break        
         }
     }
@@ -111,7 +119,7 @@ if(jump){
     }
 
 function startGame(){
-    var count = 0;
+    count = 0;
     let timer = setInterval(() => {
         count++;
         counter.innerHTML=count
