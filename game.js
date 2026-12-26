@@ -86,7 +86,7 @@ function checkCollision() {
                             restartGame()
                         })
             jump = false;
-            highscore = Math.max(highscore,count)+1
+            highscore = Math.max(highscore,count+1)
             hs.innerText = "HI " + highscore
             break        
         }
